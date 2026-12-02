@@ -2567,14 +2567,14 @@ class CourseParser {
                 (["PHYS 0150", "PHYS 0170", "PHYS 0151", "PHYS 0171", "ESE 1120"].includes(c.code()) &&
                     ["37cu CSCI", "37cu CSCI preFall24", "37cu NETS", "37cu VIC"].includes(degrees.undergrad)) ||
                 "37cu DMD" == degrees.undergrad;
-            if (c.getCUs() > 0 && CoursesWithLab15CUs.includes(c.code()) && !nosplit) {
+            if (c.getCompletedCUs() > 0 && c.getCUs() > 0 && CoursesWithLab15CUs.includes(c.code()) && !nosplit) {
                 console.log(`splittingA ${c}`);
                 c.setCUs(c.getCUs() - 0.5);
                 const lab = c.split(0.5, c.courseNumber + "lab");
                 halfCuCourses.push(lab);
             }
             let ese3500NotCmpe = c.code() == "ESE 3500" && degrees.undergrad != "37cu CMPE";
-            if (c.getCUs() > 0 && (CoursesWith15CUsToSplit.includes(c.code()) || ese3500NotCmpe) && !nosplit) {
+            if (c.getCompletedCUs() > 0 && c.getCUs() > 0 && (CoursesWith15CUsToSplit.includes(c.code()) || ese3500NotCmpe) && !nosplit) {
                 console.log(`splittingB ${c}`);
                 c.setCUs(c.getCUs() - 0.5);
                 const half = c.split(0.5, c.courseNumber + "half");
